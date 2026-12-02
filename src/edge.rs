@@ -3,7 +3,7 @@
 use std::{collections::HashMap, time::Duration};
 
 use serde::{Deserialize, Serialize};
-use crate::shared::{AlertType, CameraId, CameraStatus, Configuration, ConnId, Deviation, ForgetCameraRequest, ViewCameraConfig, VisionTechnique};
+use crate::shared::{AlertType, CameraId, CameraStatus, Configuration, ConnId, Deviation, ForgetCameraRequest, VersionNumber, ViewCameraConfig, VisionTechnique};
 
 /// The different types of requests the edge will get.
 #[expect(clippy::module_name_repetitions, reason = "Not confusing")]
@@ -35,6 +35,10 @@ pub enum ServerRequests {
 	RegisterCameras(RegisterCameras),
 
 	UpdateCameraStatus(UpdateCameraStatus),
+
+	UpdateProcessingType(SetProcessingType),
+
+	SetVersionNumber(VersionNumber),
 
 	ImageAnalysis(ImageAnalysis),
 

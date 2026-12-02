@@ -87,6 +87,14 @@ pub struct ViewCameraConfig {
 	pub camera_id: CameraId,
 }
 
+/// A struct defining the parts of a version number
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct VersionNumber {
+	pub major: u32,
+	pub minor: u32,
+	pub patch: u32,
+}
+
 // TODO: This should be split up.
 /// A struct containing a list of camera configuration data.
 ///
