@@ -12,7 +12,7 @@ use crate::{
 		VisionTechnique,
 	},
 };
-use crate::shared::AlertType;
+use crate::shared::{AlertType, VersionNumber};
 
 /// These are messages sent to the GUI, sent as JSON in the following format:
 ///
@@ -88,9 +88,8 @@ pub enum ServerRequests {
 /// Requests the calibration status of a given camera.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct IsCameraCalibrated {
-    pub conn_id: ConnId,
-    pub camera_id: CameraId,
-
+	pub conn_id: ConnId,
+	pub camera_id: CameraId,
 }
 
 /// Indicated whether a camera is calibrated.
@@ -102,7 +101,7 @@ pub struct IsCameraCalibrated {
 pub struct CameraCalibrationStatus {
 	pub conn_id: ConnId,
 	pub camera_id: CameraId,
-    pub calibrated: bool,
+	pub calibrated: bool,
 }
 
 /// Provides a list of Edges.
@@ -110,7 +109,15 @@ pub struct CameraCalibrationStatus {
 /// GUI can request with `ListEdges`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ListOfEdges {
-	pub edges: HashMap<String, String>,
+	pub edges: HashMap<String, EdgeInformation>,
+}
+
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct EdgeInformation {
+	pub edge_name: String,
+	pub processing_types: VisionTechnique,
+	pub version_number: VersionNumber,
 }
 
 /// Provides a list of disconnected Edges
